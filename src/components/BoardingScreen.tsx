@@ -194,7 +194,7 @@ export default function BoardingScreen({ onNext, onBack }: Props) {
 
             {/* Scroll hint */}
             <motion.div
-              className="absolute bottom-12 left-0 right-0 flex flex-col items-center gap-2 pointer-events-none"
+              className="absolute bottom-42 left-0 right-0 flex flex-col items-center gap-2 pointer-events-none"
               style={{ opacity: hintOpacity }}
             >
               <div

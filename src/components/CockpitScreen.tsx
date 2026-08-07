@@ -137,10 +137,13 @@ export default function CockpitScreen({ onBack }: Props) {
       {/* Footer hint */}
       <div className="relative z-10 pb-6 text-center shrink-0">
         <p
-          className="font-code text-[9px] tracking-[0.4em] uppercase"
-          style={{ color: "rgba(57,255,20,0.35)" }}
+          className="font-code text-xs font-bold tracking-[0.3em] uppercase"
+          style={{ 
+            color: "#FF1A1A", // Matches your new red waypoints
+            textShadow: "0 0 10px rgba(255,26,26,0.6)" 
+          }}
         >
-          TAP A WAYPOINT TO UNLOCK A MEMORY
+          TOUCH A WAYPOINT TO UNLOCK OUR MEMORIES
         </p>
       </div>
 
