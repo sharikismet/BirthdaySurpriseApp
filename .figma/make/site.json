@@ -1,0 +1,10 @@
+{
+  "description": "An interactive aviation-themed birthday surprise app guiding users through themed screens with animations, passcode access, and memorable waypoint stories.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
