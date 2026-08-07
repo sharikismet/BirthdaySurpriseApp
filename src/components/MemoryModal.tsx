@@ -32,9 +32,8 @@ export default function MemoryModal({ waypoint, onClose }: Props) {
               WebkitBackdropFilter: "blur(24px)",
               border: "1px solid rgba(57,255,20,0.2)",
               borderBottom: "none",
-              boxShadow:
-                "0 -4px 0 rgba(57,255,20,0.25), 0 -20px 60px rgba(57,255,20,0.08)",
-              maxHeight: "82vh",
+              boxShadow: "0 -4px 0 rgba(57,255,20,0.25), 0 -20px 60px rgba(57,255,20,0.08)",
+              maxHeight: "86vh",
               overflowY: "auto",
             }}
             initial={{ y: "100%" }}
@@ -44,10 +43,7 @@ export default function MemoryModal({ waypoint, onClose }: Props) {
           >
             {/* Drag handle */}
             <div className="flex justify-center pt-3 pb-1">
-              <div
-                className="w-9 h-1 rounded-full"
-                style={{ background: "rgba(57,255,20,0.35)" }}
-              />
+              <div className="w-9 h-1 rounded-full" style={{ background: "rgba(57,255,20,0.35)" }} />
             </div>
 
             {/* Header bar */}
@@ -75,13 +71,12 @@ export default function MemoryModal({ waypoint, onClose }: Props) {
               </button>
             </div>
 
-            {/* Image */}
-            <div className="px-5 pb-5">
+            {/* Image — full bleed, tall */}
+            <div className="pb-5">
               <div
-                className="w-full rounded-xl overflow-hidden"
+                className="w-full overflow-hidden"
                 style={{
-                  height: "clamp(140px, 30vw, 200px)",
-                  border: "1px solid rgba(57,255,20,0.15)",
+                  height: "clamp(240px, 52vw, 380px)",
                   background: "#0a160a",
                 }}
               >
@@ -89,7 +84,7 @@ export default function MemoryModal({ waypoint, onClose }: Props) {
                   src={waypoint.imageSrc}
                   alt={waypoint.imageAlt}
                   className="w-full h-full object-cover"
-                  style={{ filter: "brightness(0.8) saturate(0.85)" }}
+                  style={{ filter: "brightness(0.88) saturate(0.9)" }}
                 />
               </div>
             </div>
@@ -98,17 +93,11 @@ export default function MemoryModal({ waypoint, onClose }: Props) {
             <div className="px-5 pb-8 space-y-3">
               <h2
                 className="font-display text-lg"
-                style={{
-                  color: "#dffedd",
-                  textShadow: "0 0 24px rgba(57,255,20,0.3)",
-                }}
+                style={{ color: "#dffedd", textShadow: "0 0 24px rgba(57,255,20,0.3)" }}
               >
                 {waypoint.title}
               </h2>
-              <p
-                className="text-sm leading-7"
-                style={{ color: "rgba(210,255,210,0.78)" }}
-              >
+              <p className="text-sm leading-7" style={{ color: "rgba(210,255,210,0.78)" }}>
                 {waypoint.memory}
               </p>
             </div>

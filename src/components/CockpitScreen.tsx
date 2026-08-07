@@ -1,9 +1,9 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { motion } from "framer-motion"
 import { WAYPOINTS, type Waypoint } from "../data/waypoints"
 import MemoryModal from "./MemoryModal"
 import PilotsJournal from "./PilotsJournal"
-import CabinScreen from "./CabinScreen"
+import heartVideo from "@/imports/heart_melting.mp4"
 
 // Instrument readout data — easy to customise
 const INSTRUMENTS = [
@@ -154,7 +154,7 @@ export default function CockpitScreen({ onBack }: Props) {
           }}
         />
         <PilotsJournal />
-        <CabinScreen />
+        <FeelingsVideo />
       </div>
 
       {/* Memory modal */}
@@ -163,6 +163,92 @@ export default function CockpitScreen({ onBack }: Props) {
         onClose={() => setActiveWaypoint(null)}
       />
     </motion.div>
+  )
+}
+
+function FeelingsVideo() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [fullscreen, setFullscreen] = useState(false)
+
+  const openFullscreen = () => {
+    const el = videoRef.current
+    if (!el) return
+    if (el.requestFullscreen) el.requestFullscreen()
+    else setFullscreen(true)
+  }
+
+  return (
+    <div
+      className="glass-panel rounded-2xl p-5 space-y-3.5"
+      style={fullscreen ? { position: "fixed", inset: 0, zIndex: 200, borderRadius: 0, padding: 0 } : {}}
+    >
+      {!fullscreen && (
+        <div>
+          <div
+            className="font-code text-[9px] tracking-[0.35em] uppercase"
+            style={{ color: "rgba(57,255,20,0.45)" }}
+          >
+            IN-FLIGHT ENTERTAINMENT
+          </div>
+          <h2
+            className="font-display text-sm mt-0.5"
+            style={{ color: "#39FF14", textShadow: "0 0 12px rgba(57,255,20,0.4)" }}
+          >
+            How You Made Me Feel All These Years
+          </h2>
+        </div>
+      )}
+
+      <div
+        className="relative rounded-xl overflow-hidden"
+        style={{
+          aspectRatio: fullscreen ? undefined : "16 / 9",
+          height: fullscreen ? "100%" : undefined,
+          background: "#000",
+          border: fullscreen ? "none" : "1px solid rgba(57,255,20,0.22)",
+          boxShadow: fullscreen ? "none" : "inset 0 0 40px rgba(57,255,20,0.05)",
+        }}
+      >
+        <video
+          ref={videoRef}
+          src={heartVideo}
+          controls
+          playsInline
+          onClick={openFullscreen}
+          className="w-full h-full object-contain cursor-pointer"
+          style={{ background: "#000" }}
+        />
+        {/* Bezel glare */}
+        {!fullscreen && (
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{ background: "linear-gradient(115deg, rgba(255,255,255,0.04) 0%, transparent 40%)" }}
+          />
+        )}
+        {fullscreen && (
+          <button
+            onClick={() => setFullscreen(false)}
+            className="absolute top-4 right-4 z-10 font-code text-[10px] tracking-widest uppercase px-3 py-1.5 rounded-md"
+            style={{
+              background: "rgba(3,7,18,0.8)",
+              border: "1px solid rgba(57,255,20,0.4)",
+              color: "#39FF14",
+            }}
+          >
+            ✕ CLOSE
+          </button>
+        )}
+      </div>
+
+      {!fullscreen && (
+        <p
+          className="font-code text-[8px] tracking-[0.25em] uppercase text-center"
+          style={{ color: "rgba(57,255,20,0.3)" }}
+        >
+          CHANNEL 08 · TAP TO FULLSCREEN
+        </p>
+      )}
+    </div>
   )
 }
 
@@ -327,7 +413,7 @@ function WaypointDot({
           width: "18px",
           height: "18px",
           borderRadius: "50%",
-          border: "1px solid rgba(57,255,20,0.7)",
+          border: "1px solid rgba(255,26,26,0.7)",
         }}
         animate={{ scale: [1, 2.8, 4], opacity: [0.7, 0.25, 0] }}
         transition={{ duration: 2.4, repeat: Infinity, ease: "easeOut" }}
@@ -340,8 +426,8 @@ function WaypointDot({
           width: "14px",
           height: "14px",
           borderRadius: "50%",
-          border: "1px solid rgba(57,255,20,0.4)",
-          background: "rgba(57,255,20,0.05)",
+          border: "1px solid rgba(255,26,26,0.4)",
+          background: "rgba(255,26,26,0.05)",
         }}
       />
 
@@ -351,9 +437,9 @@ function WaypointDot({
           width: "7px",
           height: "7px",
           borderRadius: "50%",
-          background: "#39FF14",
+          background: "#FF1A1A",
           boxShadow:
-            "0 0 6px #39FF14, 0 0 14px rgba(57,255,20,0.7), 0 0 24px rgba(57,255,20,0.3)",
+            "0 0 6px #FF1A1A, 0 0 14px rgba(255,26,26,0.7), 0 0 24px rgba(255,26,26,0.3)",
           position: "relative",
           zIndex: 1,
         }}
@@ -368,9 +454,9 @@ function WaypointDot({
           transform: "translateY(-50%)",
           fontFamily: "'JetBrains Mono', monospace",
           fontSize: "9px",
-          color: "rgba(57,255,20,0.65)",
+          color: "rgba(255,26,26,0.65)",
           whiteSpace: "nowrap",
-          textShadow: "0 0 6px rgba(57,255,20,0.3)",
+          textShadow: "0 0 6px rgba(255,26,26,0.3)",
           pointerEvents: "none",
         }}
       >

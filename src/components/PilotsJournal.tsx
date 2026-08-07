@@ -65,13 +65,13 @@ export default function PilotsJournal() {
               className="font-code text-[9px] tracking-[0.35em] uppercase"
               style={{ color: "rgba(57,255,20,0.45)" }}
             >
-              LOGBOOK
+              AUG 08 · BIRTHDAY LOG
             </div>
             <h2
               className="font-display text-sm"
               style={{ color: "#39FF14", textShadow: "0 0 12px rgba(57,255,20,0.4)" }}
             >
-              Pilot's Journal
+              Birthday Dispatch
             </h2>
           </div>
         </div>
@@ -83,6 +83,32 @@ export default function PilotsJournal() {
         </div>
       </div>
 
+      {/* Permanent birthday message — pinned at the top */}
+      <div
+        className="rounded-xl px-4 py-4 space-y-2"
+        style={{
+          background: "rgba(57,255,20,0.04)",
+          border: "1px solid rgba(57,255,20,0.22)",
+          boxShadow: "0 0 20px rgba(57,255,20,0.06)",
+        }}
+      >
+        <div className="flex items-center gap-2">
+          <div
+            className="w-1.5 h-1.5 rounded-full shrink-0"
+            style={{ background: "#39FF14", boxShadow: "0 0 6px #39FF14" }}
+          />
+          <span
+            className="font-code text-[8px] tracking-[0.35em] uppercase"
+            style={{ color: "rgba(57,255,20,0.5)" }}
+          >
+            CAPTAIN'S MESSAGE · AUG 08
+          </span>
+        </div>
+        <p className="text-sm leading-7" style={{ color: "#cff8cf" }}>
+          Happy Birthday, Sasmi. I know in the grand scheme of things I might just feel like a nobody, but being around you makes me want to actually succeed in life. You inspire me more than you know. It's crazy how much you feel like a duplicate of myself—with you, I have never once had to fake a laugh. Every single moment is genuine, and every memory we've made is unforgettable to me. I know the reality is that we are probably going to part ways one day. But until that day comes, I just really hope something good happens for us. Have a wonderful birthday.
+        </p>
+      </div>
+
       <div className="space-y-2.5">
         <textarea
           value={draft}
@@ -91,7 +117,7 @@ export default function PilotsJournal() {
             if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) addEntry()
           }}
           rows={3}
-          placeholder="How she made me feel today…"
+          placeholder="A birthday message, a wish, a feeling I want her to carry…"
           className="w-full resize-none rounded-xl px-3.5 py-3 text-sm outline-none"
           style={{
             background: "rgba(57,255,20,0.04)",
@@ -164,7 +190,7 @@ export default function PilotsJournal() {
             className="font-code text-[9px] tracking-[0.25em] uppercase text-center py-3"
             style={{ color: "rgba(57,255,20,0.28)" }}
           >
-            LOGBOOK EMPTY — WRITE THE FIRST ENTRY
+            NO ENTRIES YET — WRITE HER A BIRTHDAY MESSAGE
           </p>
         )}
       </div>

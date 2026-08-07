@@ -1,4 +1,5 @@
 import { useState, useRef } from "react"
+import confetti from "canvas-confetti"
 import {
   motion,
   useAnimation,
@@ -17,7 +18,7 @@ import frameTaxi from "@/imports/Screenshot_2026-08-07_150237.png"
 import frameGate from "@/imports/Screenshot_2026-08-07_150249.png"
 import crewPhoto from "@/imports/Gemini_Generated_Image_v973tiv973tiv973.png"
 
-const PASSWORD = "0807"
+const PASSWORD = "0808"
 const CREW_NAME = "Bang Chan"
 
 /** Scroll-driven landing sequence — one frame per phase of the approach. */
@@ -27,7 +28,7 @@ const FRAMES = [
   { src: frameTouchdown, caption: "TOUCHDOWN · RWY 04", alt: "Aircraft touching down" },
   { src: frameRollout, caption: "ROLLOUT · REVERSE THRUST", alt: "Aircraft rolling out on the runway" },
   { src: frameTaxi, caption: "VACATING RUNWAY", alt: "Aircraft taxiing off the runway" },
-  { src: frameGate, caption: "ARRIVED · GATE 08", alt: "Aircraft nose-on at the gate" },
+  { src: frameGate, caption: "ARRIVED · GATE 0808", alt: "Aircraft nose-on at the gate" },
 ]
 
 interface Props {
@@ -81,8 +82,17 @@ export default function BoardingScreen({ onNext, onBack }: Props) {
     }
   }
 
+  const fireConfetti = () => {
+    const colors = ["#39FF14", "#ffffff", "#b8ffb8", "#00ff88", "#39FF14"]
+    confetti({ particleCount: 120, spread: 90, origin: { y: 0.55 }, colors, startVelocity: 38, ticks: 200 })
+    setTimeout(() => confetti({ particleCount: 80, spread: 120, origin: { y: 0.6 }, colors, startVelocity: 28, ticks: 180 }), 250)
+    setTimeout(() => confetti({ particleCount: 60, spread: 70, angle: 60, origin: { x: 0, y: 0.65 }, colors }), 450)
+    setTimeout(() => confetti({ particleCount: 60, spread: 70, angle: 120, origin: { x: 1, y: 0.65 }, colors }), 450)
+  }
+
   const handleUnlock = async () => {
     if (code === PASSWORD) {
+      fireConfetti()
       setDoorsOpening(true)
     } else {
       setError(true)
@@ -191,7 +201,7 @@ export default function BoardingScreen({ onNext, onBack }: Props) {
                 className="font-code text-[10px] tracking-[0.35em] uppercase"
                 style={{ color: "rgba(57,255,20,0.6)" }}
               >
-                SCROLL TO LAND
+                SWIPE DOWN TO LAND
               </div>
               <motion.div
                 animate={{ y: [0, 7, 0] }}
@@ -507,7 +517,7 @@ function LandingTelemetry({ progress }: { progress: MotionValue<number> }) {
         className="font-code text-[10px] tracking-[0.4em] uppercase"
         style={{ color: "rgba(57,255,20,0.5)" }}
       >
-        UL·0807 — APPROACH & LANDING
+        UL·0808 — 08 AUG · APPROACH & LANDING
       </div>
       <div className="flex gap-3">
         {[
