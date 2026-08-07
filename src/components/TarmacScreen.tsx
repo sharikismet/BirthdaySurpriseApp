@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import AmbientTraffic from "./AmbientTraffic"
+import crewPoster from "@/imports/skz.jpg"
 
 const FULL_TEXT =
   "Hi future Captain Sasmi, this is my surprise for your special day. Get on the plane."
@@ -11,7 +13,7 @@ interface Props {
 export default function TarmacScreen({ onNext }: Props) {
   const [displayText, setDisplayText] = useState("")
   const [doneTyping, setDoneTyping] = useState(false)
-  const [planeVisible, setPlaneVisible] = useState(false)
+  const [departing, setDeparting] = useState(false)
 
   useEffect(() => {
     let i = 0
@@ -27,7 +29,8 @@ export default function TarmacScreen({ onNext }: Props) {
   }, [])
 
   const handleBoard = () => {
-    setPlaneVisible(true)
+    setDeparting(true)
+    setTimeout(onNext, 650)
   }
 
   return (
@@ -38,6 +41,43 @@ export default function TarmacScreen({ onNext }: Props) {
       exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.2 } }}
       transition={{ duration: 0.8 }}
     >
+      {/* Crew poster — duotoned into the tarmac night, fades out at the edges */}
+      <motion.div
+        className="absolute inset-0 pointer-events-none"
+        initial={{ opacity: 0, scale: 1.06 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 2.2, ease: "easeOut" }}
+      >
+        <img
+          src={crewPoster}
+          alt="Flight crew"
+          className="w-full h-full object-cover"
+          style={{
+            opacity: 0.24,
+            filter: "grayscale(1) contrast(1.25) brightness(0.6)",
+            maskImage:
+              "radial-gradient(ellipse 78% 62% at 50% 42%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 55%, transparent 82%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 78% 62% at 50% 42%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 55%, transparent 82%)",
+          }}
+        />
+        {/* Neon wash so the photo reads as part of the HUD */}
+        <div
+          className="absolute inset-0 mix-blend-color"
+          style={{ background: "rgba(57,255,20,0.5)" }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(3,7,18,0.55) 0%, rgba(3,7,18,0.15) 35%, rgba(3,7,18,0.8) 78%, #030712 100%)",
+          }}
+        />
+      </motion.div>
+
+      {/* Planes overhead + formula cars on the tarmac */}
+      <AmbientTraffic />
+
       {/* Ambient radial glow */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -145,7 +185,7 @@ export default function TarmacScreen({ onNext }: Props) {
         </div>
 
         <AnimatePresence>
-          {doneTyping && !planeVisible && (
+          {doneTyping && !departing && (
             <motion.button
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -173,54 +213,22 @@ export default function TarmacScreen({ onNext }: Props) {
         </AnimatePresence>
       </div>
 
-      {/* Plane fly-in */}
+      {/* Departure flash — hands off to the landing sequence */}
       <AnimatePresence>
-        {planeVisible && (
+        {departing && (
           <motion.div
-            className="absolute z-20 pointer-events-none"
+            className="absolute inset-0 z-30 pointer-events-none"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6 }}
             style={{
-              color: "#39FF14",
-              filter:
-                "drop-shadow(0 0 12px #39FF14) drop-shadow(0 0 30px rgba(57,255,20,0.6))",
+              background:
+                "radial-gradient(ellipse 50% 40% at 50% 55%, rgba(57,255,20,0.22) 0%, transparent 70%)",
             }}
-            initial={{ y: -220, opacity: 0, scale: 0.8 }}
-            animate={{ y: "30vh", opacity: 1, scale: 1 }}
-            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            onAnimationComplete={() => {
-              setTimeout(onNext, 400)
-            }}
-          >
-            <PlaneTopDown />
-          </motion.div>
+          />
         )}
       </AnimatePresence>
     </motion.div>
-  )
-}
-
-function PlaneTopDown() {
-  return (
-    <svg
-      width="76"
-      height="100"
-      viewBox="0 0 76 100"
-      fill="currentColor"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      {/* Fuselage */}
-      <ellipse cx="38" cy="50" rx="5.5" ry="40" />
-      {/* Wings */}
-      <path d="M38 40 C28 43 10 54 2 60 L13 60 C20 54 30 48 38 46 C46 48 56 54 63 60 L74 60 C66 54 48 43 38 40Z" />
-      {/* Horizontal stabilizer */}
-      <path d="M38 80 C32 82 24 86 19 88 L26 88 C30 86 34 84 38 82 C42 84 46 86 50 88 L57 88 C52 86 44 82 38 80Z" />
-      {/* Nose */}
-      <ellipse cx="38" cy="12" rx="4" ry="7" opacity="0.65" />
-      {/* Engine pods */}
-      <ellipse cx="17" cy="58" rx="3.5" ry="9" opacity="0.75" />
-      <ellipse cx="59" cy="58" rx="3.5" ry="9" opacity="0.75" />
-      {/* Engine glow rings */}
-      <ellipse cx="17" cy="66" rx="3.5" ry="2" opacity="0.5" />
-      <ellipse cx="59" cy="66" rx="3.5" ry="2" opacity="0.5" />
-    </svg>
   )
 }

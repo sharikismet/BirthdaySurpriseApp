@@ -2,6 +2,8 @@ import { useState } from "react"
 import { motion } from "framer-motion"
 import { WAYPOINTS, type Waypoint } from "../data/waypoints"
 import MemoryModal from "./MemoryModal"
+import PilotsJournal from "./PilotsJournal"
+import CabinScreen from "./CabinScreen"
 
 // Instrument readout data — easy to customise
 const INSTRUMENTS = [
@@ -11,12 +13,16 @@ const INSTRUMENTS = [
   { label: "OAT", value: "-57°C" },
 ]
 
-export default function CockpitScreen() {
+interface Props {
+  onBack: () => void
+}
+
+export default function CockpitScreen({ onBack }: Props) {
   const [activeWaypoint, setActiveWaypoint] = useState<Waypoint | null>(null)
 
   return (
     <motion.div
-      className="absolute inset-0 flex flex-col"
+      className="absolute inset-0 flex flex-col overflow-y-auto modal-scroll"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -31,6 +37,28 @@ export default function CockpitScreen() {
             "radial-gradient(ellipse 70% 60% at 50% -10%, rgba(57,255,20,0.07) 0%, transparent 70%)",
         }}
       />
+
+      {/* Back button */}
+      <button
+        onClick={onBack}
+        className="absolute top-4 left-4 z-50 flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-mono tracking-widest uppercase transition-all"
+        style={{
+          background: "rgba(3,7,18,0.7)",
+          border: "1px solid rgba(57,255,20,0.35)",
+          color: "#39FF14",
+          backdropFilter: "blur(8px)",
+        }}
+        onMouseEnter={e => {
+          (e.currentTarget as HTMLButtonElement).style.background = "rgba(57,255,20,0.12)"
+          ;(e.currentTarget as HTMLButtonElement).style.borderColor = "#39FF14"
+        }}
+        onMouseLeave={e => {
+          (e.currentTarget as HTMLButtonElement).style.background = "rgba(3,7,18,0.7)"
+          ;(e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(57,255,20,0.35)"
+        }}
+      >
+        ← TARMAC
+      </button>
 
       {/* Header */}
       <div className="relative z-10 flex items-start justify-between px-5 pt-5 pb-3 shrink-0">
@@ -102,18 +130,31 @@ export default function CockpitScreen() {
       </div>
 
       {/* Radar */}
-      <div className="relative z-10 flex-1 flex items-center justify-center px-4 min-h-0">
+      <div className="relative z-10 flex items-center justify-center px-4 py-6 shrink-0">
         <RadarGrid onWaypointClick={setActiveWaypoint} />
       </div>
 
       {/* Footer hint */}
-      <div className="relative z-10 pb-5 text-center shrink-0">
+      <div className="relative z-10 pb-6 text-center shrink-0">
         <p
           className="font-code text-[9px] tracking-[0.4em] uppercase"
           style={{ color: "rgba(57,255,20,0.35)" }}
         >
           TAP A WAYPOINT TO UNLOCK A MEMORY
         </p>
+      </div>
+
+      {/* Below the radar: the logbook and the seat-back screen */}
+      <div className="relative z-10 px-4 pb-10 space-y-4 shrink-0 mx-auto w-full max-w-lg">
+        <div
+          className="h-px w-full"
+          style={{
+            background:
+              "linear-gradient(to right, transparent, rgba(57,255,20,0.2), transparent)",
+          }}
+        />
+        <PilotsJournal />
+        <CabinScreen />
       </div>
 
       {/* Memory modal */}

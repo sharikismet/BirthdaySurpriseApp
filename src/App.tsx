@@ -47,9 +47,15 @@ export default function App() {
           <TarmacScreen key="tarmac" onNext={() => setScreen("boarding")} />
         )}
         {screen === "boarding" && (
-          <BoardingScreen key="boarding" onNext={() => setScreen("cockpit")} />
+          <BoardingScreen
+            key="boarding"
+            onNext={() => setScreen("cockpit")}
+            onBack={() => setScreen("tarmac")}
+          />
         )}
-        {screen === "cockpit" && <CockpitScreen key="cockpit" />}
+        {screen === "cockpit" && (
+          <CockpitScreen key="cockpit" onBack={() => setScreen("tarmac")} />
+        )}
       </AnimatePresence>
     </div>
   )
