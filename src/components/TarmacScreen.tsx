@@ -92,11 +92,44 @@ export default function TarmacScreen({ onNext }: Props) {
         className="absolute bottom-0 left-1/2 pointer-events-none"
         style={{ transform: "translateX(-50%)" }}
       >
-        <svg width="600" height="300" viewBox="0 0 600 300" className="opacity-20">
-          <line x1="300" y1="0" x2="0" y2="300" stroke="#39FF14" strokeWidth="0.8" />
-          <line x1="300" y1="0" x2="600" y2="300" stroke="#39FF14" strokeWidth="0.8" />
-          <line x1="300" y1="0" x2="60" y2="300" stroke="#39FF14" strokeWidth="0.4" />
-          <line x1="300" y1="0" x2="540" y2="300" stroke="#39FF14" strokeWidth="0.4" />
+        <svg
+          width="600"
+          height="300"
+          viewBox="0 0 600 300"
+          className="opacity-20"
+        >
+          <line
+            x1="300"
+            y1="0"
+            x2="0"
+            y2="300"
+            stroke="#39FF14"
+            strokeWidth="0.8"
+          />
+          <line
+            x1="300"
+            y1="0"
+            x2="600"
+            y2="300"
+            stroke="#39FF14"
+            strokeWidth="0.8"
+          />
+          <line
+            x1="300"
+            y1="0"
+            x2="60"
+            y2="300"
+            stroke="#39FF14"
+            strokeWidth="0.4"
+          />
+          <line
+            x1="300"
+            y1="0"
+            x2="540"
+            y2="300"
+            stroke="#39FF14"
+            strokeWidth="0.4"
+          />
           {/* Runway center dashes */}
           {[60, 100, 140, 180, 220, 260].map((y) => (
             <line
@@ -180,7 +213,9 @@ export default function TarmacScreen({ onNext }: Props) {
               minHeight: "6.5rem",
             }}
           >
-            <span className={doneTyping ? "" : "cursor-blink"}>{displayText}</span>
+            <span className={doneTyping ? "" : "cursor-blink"}>
+              {displayText}
+            </span>
           </p>
         </div>
 

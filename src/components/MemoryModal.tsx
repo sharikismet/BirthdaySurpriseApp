@@ -15,7 +15,10 @@ export default function MemoryModal({ waypoint, onClose }: Props) {
           {/* Backdrop - Changed to fixed and z-[100] to lock to screen and cover everything */}
           <motion.div
             className="fixed inset-0 z-[100]"
-            style={{ background: "rgba(3, 7, 18, 0.85)", backdropFilter: "blur(8px)" }}
+            style={{
+              background: "rgba(3, 7, 18, 0.85)",
+              backdropFilter: "blur(8px)",
+            }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -32,7 +35,8 @@ export default function MemoryModal({ waypoint, onClose }: Props) {
               WebkitBackdropFilter: "blur(24px)",
               border: "1px solid rgba(57,255,20,0.2)",
               borderBottom: "none",
-              boxShadow: "0 -4px 0 rgba(57,255,20,0.25), 0 -20px 60px rgba(57,255,20,0.15)",
+              boxShadow:
+                "0 -4px 0 rgba(57,255,20,0.25), 0 -20px 60px rgba(57,255,20,0.15)",
               maxHeight: "86vh",
               overflowY: "auto",
             }}
@@ -43,7 +47,10 @@ export default function MemoryModal({ waypoint, onClose }: Props) {
           >
             {/* Drag handle */}
             <div className="flex justify-center pt-3 pb-1">
-              <div className="w-9 h-1 rounded-full" style={{ background: "rgba(57,255,20,0.35)" }} />
+              <div
+                className="w-9 h-1 rounded-full"
+                style={{ background: "rgba(57,255,20,0.35)" }}
+              />
             </div>
 
             {/* Header bar */}
@@ -93,11 +100,17 @@ export default function MemoryModal({ waypoint, onClose }: Props) {
             <div className="px-5 pb-8 space-y-3">
               <h2
                 className="font-display text-lg"
-                style={{ color: "#dffedd", textShadow: "0 0 24px rgba(57,255,20,0.3)" }}
+                style={{
+                  color: "#dffedd",
+                  textShadow: "0 0 24px rgba(57,255,20,0.3)",
+                }}
               >
                 {waypoint.title}
               </h2>
-              <p className="text-sm leading-7" style={{ color: "rgba(210,255,210,0.78)" }}>
+              <p
+                className="text-sm leading-7"
+                style={{ color: "rgba(210,255,210,0.78)" }}
+              >
                 {waypoint.memory}
               </p>
             </div>

@@ -70,9 +70,33 @@ export default function AmbientTraffic() {
 }
 
 const PLANES = [
-  { top: "12%", size: 92, duration: 22, delay: 0, opacity: 0.5, glow: 8, flip: false },
-  { top: "26%", size: 58, duration: 34, delay: 6, opacity: 0.3, glow: 5, flip: true },
-  { top: "6%", size: 40, duration: 44, delay: 14, opacity: 0.22, glow: 4, flip: false },
+  {
+    top: "12%",
+    size: 92,
+    duration: 22,
+    delay: 0,
+    opacity: 0.5,
+    glow: 8,
+    flip: false,
+  },
+  {
+    top: "26%",
+    size: 58,
+    duration: 34,
+    delay: 6,
+    opacity: 0.3,
+    glow: 5,
+    flip: true,
+  },
+  {
+    top: "6%",
+    size: 40,
+    duration: 44,
+    delay: 14,
+    opacity: 0.22,
+    glow: 4,
+    flip: false,
+  },
 ]
 
 const CARS = [

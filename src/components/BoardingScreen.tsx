@@ -23,12 +23,36 @@ const CREW_NAME = "Bang Chan"
 
 /** Scroll-driven landing sequence — one frame per phase of the approach. */
 const FRAMES = [
-  { src: frameSky, caption: "INBOUND · 8,000 FT", alt: "Aircraft inbound at dusk" },
-  { src: frameFinal, caption: "SHORT FINAL · GEAR DOWN", alt: "Aircraft on short final" },
-  { src: frameTouchdown, caption: "TOUCHDOWN · RWY 04", alt: "Aircraft touching down" },
-  { src: frameRollout, caption: "ROLLOUT · REVERSE THRUST", alt: "Aircraft rolling out on the runway" },
-  { src: frameTaxi, caption: "VACATING RUNWAY", alt: "Aircraft taxiing off the runway" },
-  { src: frameGate, caption: "ARRIVED · GATE 0808", alt: "Aircraft nose-on at the gate" },
+  {
+    src: frameSky,
+    caption: "INBOUND · 8,000 FT",
+    alt: "Aircraft inbound at dusk",
+  },
+  {
+    src: frameFinal,
+    caption: "SHORT FINAL · GEAR DOWN",
+    alt: "Aircraft on short final",
+  },
+  {
+    src: frameTouchdown,
+    caption: "TOUCHDOWN · RWY 04",
+    alt: "Aircraft touching down",
+  },
+  {
+    src: frameRollout,
+    caption: "ROLLOUT · REVERSE THRUST",
+    alt: "Aircraft rolling out on the runway",
+  },
+  {
+    src: frameTaxi,
+    caption: "VACATING RUNWAY",
+    alt: "Aircraft taxiing off the runway",
+  },
+  {
+    src: frameGate,
+    caption: "ARRIVED · GATE 0808",
+    alt: "Aircraft nose-on at the gate",
+  },
 ]
 
 interface Props {
@@ -84,10 +108,48 @@ export default function BoardingScreen({ onNext, onBack }: Props) {
 
   const fireConfetti = () => {
     const colors = ["#39FF14", "#ffffff", "#b8ffb8", "#00ff88", "#39FF14"]
-    confetti({ particleCount: 120, spread: 90, origin: { y: 0.55 }, colors, startVelocity: 38, ticks: 200 })
-    setTimeout(() => confetti({ particleCount: 80, spread: 120, origin: { y: 0.6 }, colors, startVelocity: 28, ticks: 180 }), 250)
-    setTimeout(() => confetti({ particleCount: 60, spread: 70, angle: 60, origin: { x: 0, y: 0.65 }, colors }), 450)
-    setTimeout(() => confetti({ particleCount: 60, spread: 70, angle: 120, origin: { x: 1, y: 0.65 }, colors }), 450)
+    confetti({
+      particleCount: 120,
+      spread: 90,
+      origin: { y: 0.55 },
+      colors,
+      startVelocity: 38,
+      ticks: 200,
+    })
+    setTimeout(
+      () =>
+        confetti({
+          particleCount: 80,
+          spread: 120,
+          origin: { y: 0.6 },
+          colors,
+          startVelocity: 28,
+          ticks: 180,
+        }),
+      250,
+    )
+    setTimeout(
+      () =>
+        confetti({
+          particleCount: 60,
+          spread: 70,
+          angle: 60,
+          origin: { x: 0, y: 0.65 },
+          colors,
+        }),
+      450,
+    )
+    setTimeout(
+      () =>
+        confetti({
+          particleCount: 60,
+          spread: 70,
+          angle: 120,
+          origin: { x: 1, y: 0.65 },
+          colors,
+        }),
+      450,
+    )
   }
 
   const handleUnlock = async () => {
@@ -123,19 +185,25 @@ export default function BoardingScreen({ onNext, onBack }: Props) {
           color: "#39FF14",
           backdropFilter: "blur(8px)",
         }}
-        onMouseEnter={e => {
-          (e.currentTarget as HTMLButtonElement).style.background = "rgba(57,255,20,0.12)"
+        onMouseEnter={(e) => {
+          ;(e.currentTarget as HTMLButtonElement).style.background =
+            "rgba(57,255,20,0.12)"
           ;(e.currentTarget as HTMLButtonElement).style.borderColor = "#39FF14"
         }}
-        onMouseLeave={e => {
-          (e.currentTarget as HTMLButtonElement).style.background = "rgba(3,7,18,0.7)"
-          ;(e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(57,255,20,0.35)"
+        onMouseLeave={(e) => {
+          ;(e.currentTarget as HTMLButtonElement).style.background =
+            "rgba(3,7,18,0.7)"
+          ;(e.currentTarget as HTMLButtonElement).style.borderColor =
+            "rgba(57,255,20,0.35)"
         }}
       >
         ← TARMAC
       </button>
 
-      <div ref={scrollRef} className="absolute inset-0 overflow-y-auto modal-scroll">
+      <div
+        ref={scrollRef}
+        className="absolute inset-0 overflow-y-auto modal-scroll"
+      >
         {/* ── Landing sequence: tall scroll track with a sticky stage ── */}
         <div ref={stageRef} className="relative" style={{ height: "560vh" }}>
           <div className="sticky top-0 h-screen w-full overflow-hidden">
@@ -205,8 +273,15 @@ export default function BoardingScreen({ onNext, onBack }: Props) {
               </div>
               <motion.div
                 animate={{ y: [0, 7, 0] }}
-                transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-                style={{ color: "#39FF14", filter: "drop-shadow(0 0 6px #39FF14)" }}
+                transition={{
+                  duration: 1.6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                style={{
+                  color: "#39FF14",
+                  filter: "drop-shadow(0 0 6px #39FF14)",
+                }}
               >
                 <ChevronDown size={20} />
               </motion.div>
@@ -225,7 +300,8 @@ export default function BoardingScreen({ onNext, onBack }: Props) {
               height: "3px",
               background:
                 "linear-gradient(to right, transparent, rgba(57,255,20,0.5) 30%, rgba(57,255,20,0.5) 70%, transparent)",
-              boxShadow: "0 0 30px rgba(57,255,20,0.4), 0 0 80px rgba(57,255,20,0.15)",
+              boxShadow:
+                "0 0 30px rgba(57,255,20,0.4), 0 0 80px rgba(57,255,20,0.15)",
             }}
           />
 
@@ -277,7 +353,10 @@ export default function BoardingScreen({ onNext, onBack }: Props) {
               </div>
               <div
                 className="font-display text-sm mt-1"
-                style={{ color: "#39FF14", textShadow: "0 0 10px rgba(57,255,20,0.4)" }}
+                style={{
+                  color: "#39FF14",
+                  textShadow: "0 0 10px rgba(57,255,20,0.4)",
+                }}
               >
                 {CREW_NAME}
               </div>
@@ -309,7 +388,10 @@ export default function BoardingScreen({ onNext, onBack }: Props) {
                   border: "1px solid rgba(57,255,20,0.18)",
                 }}
               >
-                <p className="text-sm leading-relaxed" style={{ color: "#cff8cf" }}>
+                <p
+                  className="text-sm leading-relaxed"
+                  style={{ color: "#cff8cf" }}
+                >
                   We have landed safely,{" "}
                   <span
                     className="font-semibold"
@@ -340,7 +422,9 @@ export default function BoardingScreen({ onNext, onBack }: Props) {
                     onKeyDown={(e) => handleKeyDown(i, e)}
                     className="w-14 h-16 text-center text-2xl font-display outline-none rounded-xl"
                     style={{
-                      background: error ? "rgba(255,59,59,0.06)" : "rgba(57,255,20,0.04)",
+                      background: error
+                        ? "rgba(255,59,59,0.06)"
+                        : "rgba(57,255,20,0.04)",
                       border: `1.5px solid ${
                         error
                           ? "rgba(255,80,80,0.55)"
@@ -349,7 +433,8 @@ export default function BoardingScreen({ onNext, onBack }: Props) {
                             : "rgba(57,255,20,0.22)"
                       }`,
                       color: error ? "#ff6b6b" : "#39FF14",
-                      textShadow: !error && d ? "0 0 10px rgba(57,255,20,0.6)" : "none",
+                      textShadow:
+                        !error && d ? "0 0 10px rgba(57,255,20,0.6)" : "none",
                       boxShadow:
                         !error && d
                           ? "0 0 12px rgba(57,255,20,0.2), inset 0 0 8px rgba(57,255,20,0.05)"
@@ -387,7 +472,8 @@ export default function BoardingScreen({ onNext, onBack }: Props) {
                     code.length < 4 ? "rgba(57,255,20,0.2)" : "#39FF14"
                   }`,
                   color: code.length < 4 ? "rgba(57,255,20,0.3)" : "#39FF14",
-                  textShadow: code.length >= 4 ? "0 0 8px rgba(57,255,20,0.5)" : "none",
+                  textShadow:
+                    code.length >= 4 ? "0 0 8px rgba(57,255,20,0.5)" : "none",
                   boxShadow:
                     code.length >= 4
                       ? "0 0 16px rgba(57,255,20,0.18), inset 0 0 16px rgba(57,255,20,0.04)"
@@ -409,18 +495,26 @@ export default function BoardingScreen({ onNext, onBack }: Props) {
             className="absolute top-0 left-0 h-full z-50"
             style={{
               width: "50.5%",
-              background: "linear-gradient(to right, #020409 85%, #061006 100%)",
+              background:
+                "linear-gradient(to right, #020409 85%, #061006 100%)",
               borderRight: "1.5px solid rgba(57,255,20,0.6)",
               boxShadow: "4px 0 30px rgba(57,255,20,0.15)",
             }}
             initial={{ x: 0 }}
             animate={{ x: "-100%" }}
-            transition={{ duration: 0.9, ease: [0.77, 0, 0.18, 1], delay: 0.15 }}
+            transition={{
+              duration: 0.9,
+              ease: [0.77, 0, 0.18, 1],
+              delay: 0.15,
+            }}
             onAnimationComplete={onNext}
           >
             <div
               className="absolute top-8 left-6 right-6 bottom-8"
-              style={{ border: "1px solid rgba(57,255,20,0.08)", borderRadius: "4px" }}
+              style={{
+                border: "1px solid rgba(57,255,20,0.08)",
+                borderRadius: "4px",
+              }}
             />
             <div className="h-full flex items-center justify-end pr-8 opacity-20">
               <div
@@ -440,11 +534,18 @@ export default function BoardingScreen({ onNext, onBack }: Props) {
             }}
             initial={{ x: 0 }}
             animate={{ x: "100%" }}
-            transition={{ duration: 0.9, ease: [0.77, 0, 0.18, 1], delay: 0.15 }}
+            transition={{
+              duration: 0.9,
+              ease: [0.77, 0, 0.18, 1],
+              delay: 0.15,
+            }}
           >
             <div
               className="absolute top-8 left-6 right-6 bottom-8"
-              style={{ border: "1px solid rgba(57,255,20,0.08)", borderRadius: "4px" }}
+              style={{
+                border: "1px solid rgba(57,255,20,0.08)",
+                borderRadius: "4px",
+              }}
             />
             <div className="h-full flex items-center justify-start pl-8 opacity-20">
               <div
@@ -497,7 +598,8 @@ function LandingFrame({
         className="w-full h-full object-cover"
         style={{
           scale,
-          filter: "brightness(0.62) contrast(1.15) saturate(0.55) hue-rotate(48deg)",
+          filter:
+            "brightness(0.62) contrast(1.15) saturate(0.55) hue-rotate(48deg)",
         }}
       />
     </motion.div>
@@ -508,7 +610,10 @@ function LandingFrame({
 function LandingTelemetry({ progress }: { progress: MotionValue<number> }) {
   const altitude = useTransform(progress, [0, 0.72, 1], [8000, 0, 0])
   const speed = useTransform(progress, [0, 0.72, 1], [178, 138, 12])
-  const altText = useTransform(altitude, (v) => `${Math.round(v).toLocaleString()} FT`)
+  const altText = useTransform(
+    altitude,
+    (v) => `${Math.round(v).toLocaleString()} FT`,
+  )
   const spdText = useTransform(speed, (v) => `${Math.round(v)} KTS`)
 
   return (
