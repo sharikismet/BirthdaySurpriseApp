@@ -48,13 +48,16 @@ export default function CockpitScreen({ onBack }: Props) {
           color: "#39FF14",
           backdropFilter: "blur(8px)",
         }}
-        onMouseEnter={e => {
-          (e.currentTarget as HTMLButtonElement).style.background = "rgba(57,255,20,0.12)"
+        onMouseEnter={(e) => {
+          ;(e.currentTarget as HTMLButtonElement).style.background =
+            "rgba(57,255,20,0.12)"
           ;(e.currentTarget as HTMLButtonElement).style.borderColor = "#39FF14"
         }}
-        onMouseLeave={e => {
-          (e.currentTarget as HTMLButtonElement).style.background = "rgba(3,7,18,0.7)"
-          ;(e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(57,255,20,0.35)"
+        onMouseLeave={(e) => {
+          ;(e.currentTarget as HTMLButtonElement).style.background =
+            "rgba(3,7,18,0.7)"
+          ;(e.currentTarget as HTMLButtonElement).style.borderColor =
+            "rgba(57,255,20,0.35)"
         }}
       >
         ← TARMAC
@@ -138,9 +141,9 @@ export default function CockpitScreen({ onBack }: Props) {
       <div className="relative z-10 pb-6 text-center shrink-0">
         <p
           className="font-code text-xs font-bold tracking-[0.3em] uppercase"
-          style={{ 
+          style={{
             color: "#FF1A1A", // Matches your new red waypoints
-            textShadow: "0 0 10px rgba(255,26,26,0.6)" 
+            textShadow: "0 0 10px rgba(255,26,26,0.6)",
           }}
         >
           TOUCH A WAYPOINT TO UNLOCK OUR MEMORIES
@@ -183,7 +186,17 @@ function FeelingsVideo() {
   return (
     <div
       className="glass-panel rounded-2xl p-5 space-y-3.5"
-      style={fullscreen ? { position: "fixed", inset: 0, zIndex: 200, borderRadius: 0, padding: 0 } : {}}
+      style={
+        fullscreen
+          ? {
+              position: "fixed",
+              inset: 0,
+              zIndex: 200,
+              borderRadius: 0,
+              padding: 0,
+            }
+          : {}
+      }
     >
       {!fullscreen && (
         <div>
@@ -195,7 +208,10 @@ function FeelingsVideo() {
           </div>
           <h2
             className="font-display text-sm mt-0.5"
-            style={{ color: "#39FF14", textShadow: "0 0 12px rgba(57,255,20,0.4)" }}
+            style={{
+              color: "#39FF14",
+              textShadow: "0 0 12px rgba(57,255,20,0.4)",
+            }}
           >
             How You Made Me Feel All These Years
           </h2>
@@ -209,7 +225,9 @@ function FeelingsVideo() {
           height: fullscreen ? "100%" : undefined,
           background: "#000",
           border: fullscreen ? "none" : "1px solid rgba(57,255,20,0.22)",
-          boxShadow: fullscreen ? "none" : "inset 0 0 40px rgba(57,255,20,0.05)",
+          boxShadow: fullscreen
+            ? "none"
+            : "inset 0 0 40px rgba(57,255,20,0.05)",
         }}
       >
         <video
@@ -225,7 +243,10 @@ function FeelingsVideo() {
         {!fullscreen && (
           <div
             className="absolute inset-0 pointer-events-none"
-            style={{ background: "linear-gradient(115deg, rgba(255,255,255,0.04) 0%, transparent 40%)" }}
+            style={{
+              background:
+                "linear-gradient(115deg, rgba(255,255,255,0.04) 0%, transparent 40%)",
+            }}
           />
         )}
         {fullscreen && (
@@ -255,7 +276,11 @@ function FeelingsVideo() {
   )
 }
 
-function RadarGrid({ onWaypointClick }: { onWaypointClick: (wp: Waypoint) => void }) {
+function RadarGrid({
+  onWaypointClick,
+}: {
+  onWaypointClick: (wp: Waypoint) => void
+}) {
   const size = "min(340px, 82vw)"
 
   return (
@@ -306,12 +331,40 @@ function RadarGrid({ onWaypointClick }: { onWaypointClick: (wp: Waypoint) => voi
           ))}
 
           {/* Main cross-hairs */}
-          <line x1="4" y1="200" x2="396" y2="200" stroke="rgba(57,255,20,0.14)" strokeWidth="0.6" />
-          <line x1="200" y1="4" x2="200" y2="396" stroke="rgba(57,255,20,0.14)" strokeWidth="0.6" />
+          <line
+            x1="4"
+            y1="200"
+            x2="396"
+            y2="200"
+            stroke="rgba(57,255,20,0.14)"
+            strokeWidth="0.6"
+          />
+          <line
+            x1="200"
+            y1="4"
+            x2="200"
+            y2="396"
+            stroke="rgba(57,255,20,0.14)"
+            strokeWidth="0.6"
+          />
 
           {/* Diagonal lines */}
-          <line x1="62" y1="62" x2="338" y2="338" stroke="rgba(57,255,20,0.06)" strokeWidth="0.5" />
-          <line x1="338" y1="62" x2="62" y2="338" stroke="rgba(57,255,20,0.06)" strokeWidth="0.5" />
+          <line
+            x1="62"
+            y1="62"
+            x2="338"
+            y2="338"
+            stroke="rgba(57,255,20,0.06)"
+            strokeWidth="0.5"
+          />
+          <line
+            x1="338"
+            y1="62"
+            x2="62"
+            y2="338"
+            stroke="rgba(57,255,20,0.06)"
+            strokeWidth="0.5"
+          />
 
           {/* Tick marks on outer ring */}
           {Array.from({ length: 36 }, (_, i) => {
@@ -355,8 +408,21 @@ function RadarGrid({ onWaypointClick }: { onWaypointClick: (wp: Waypoint) => voi
           ))}
 
           {/* Center cross */}
-          <circle cx="200" cy="200" r="8" fill="none" stroke="rgba(57,255,20,0.35)" strokeWidth="0.8" />
-          <circle cx="200" cy="200" r="3" fill="#39FF14" filter="url(#dotGlow)" />
+          <circle
+            cx="200"
+            cy="200"
+            r="8"
+            fill="none"
+            stroke="rgba(57,255,20,0.35)"
+            strokeWidth="0.8"
+          />
+          <circle
+            cx="200"
+            cy="200"
+            r="3"
+            fill="#39FF14"
+            filter="url(#dotGlow)"
+          />
         </g>
       </svg>
 
@@ -375,7 +441,11 @@ function RadarGrid({ onWaypointClick }: { onWaypointClick: (wp: Waypoint) => voi
 
       {/* Waypoints */}
       {WAYPOINTS.map((wp) => (
-        <WaypointDot key={wp.id} waypoint={wp} onClick={() => onWaypointClick(wp)} />
+        <WaypointDot
+          key={wp.id}
+          waypoint={wp}
+          onClick={() => onWaypointClick(wp)}
+        />
       ))}
     </div>
   )

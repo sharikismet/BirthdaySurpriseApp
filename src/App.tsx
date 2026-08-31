@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { AnimatePresence } from "framer-motion"
+import { Analytics } from "@vercel/analytics/react"
 import TarmacScreen from "./components/TarmacScreen"
 import BoardingScreen from "./components/BoardingScreen"
 import CockpitScreen from "./components/CockpitScreen"
@@ -10,7 +11,10 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>("tarmac")
 
   return (
-    <div className="relative w-full h-full overflow-hidden" style={{ background: "#030712" }}>
+    <div
+      className="relative w-full h-full overflow-hidden"
+      style={{ background: "#030712" }}
+    >
       {/* Global scanlines overlay */}
       <div
         className="absolute inset-0 pointer-events-none z-[100]"
@@ -57,6 +61,7 @@ export default function App() {
           <CockpitScreen key="cockpit" onBack={() => setScreen("tarmac")} />
         )}
       </AnimatePresence>
+      <Analytics />
     </div>
   )
 }

@@ -69,7 +69,10 @@ export default function PilotsJournal() {
             </div>
             <h2
               className="font-display text-sm"
-              style={{ color: "#39FF14", textShadow: "0 0 12px rgba(57,255,20,0.4)" }}
+              style={{
+                color: "#39FF14",
+                textShadow: "0 0 12px rgba(57,255,20,0.4)",
+              }}
             >
               Birthday Dispatch
             </h2>
@@ -105,7 +108,15 @@ export default function PilotsJournal() {
           </span>
         </div>
         <p className="text-sm leading-7" style={{ color: "#cff8cf" }}>
-          Happy Birthday, Sasmi. I know in the grand scheme of things I might just feel like a nobody, but being around you makes me want to actually succeed in life. You inspire me more than you know. It's crazy how much you feel like a duplicate of myself—with you, I have never once had to fake a laugh. Every single moment is genuine, and every memory we've made is unforgettable to me. I know the reality is that we are probably going to part ways one day. But until that day comes, I just really hope something good happens for us. Have a wonderful birthday.
+          Happy Birthday, Sasmi. I know in the grand scheme of things I might
+          just feel like a nobody, but being around you makes me want to
+          actually succeed in life. You inspire me more than you know. It's
+          crazy how much you feel like a duplicate of myself—with you, I have
+          never once had to fake a laugh. Every single moment is genuine, and
+          every memory we've made is unforgettable to me. I know the reality is
+          that we are probably going to part ways one day. But until that day
+          comes, I just really hope something good happens for us. Have a
+          wonderful birthday.
         </p>
       </div>
 
@@ -132,7 +143,9 @@ export default function PilotsJournal() {
           className="w-full py-3 font-display text-[10px] tracking-[0.3em] uppercase rounded-xl flex items-center justify-center gap-2 transition-all"
           style={{
             background: "transparent",
-            border: `1.5px solid ${draft.trim() ? "#39FF14" : "rgba(57,255,20,0.2)"}`,
+            border: `1.5px solid ${
+              draft.trim() ? "#39FF14" : "rgba(57,255,20,0.2)"
+            }`,
             color: draft.trim() ? "#39FF14" : "rgba(57,255,20,0.3)",
             textShadow: draft.trim() ? "0 0 8px rgba(57,255,20,0.5)" : "none",
             boxShadow: draft.trim() ? "0 0 16px rgba(57,255,20,0.15)" : "none",
@@ -167,10 +180,17 @@ export default function PilotsJournal() {
                   {entry.text}
                 </p>
                 <button
-                  onClick={() => persist(entries.filter((e) => e.id !== entry.id))}
+                  onClick={() =>
+                    persist(entries.filter((e) => e.id !== entry.id))
+                  }
                   aria-label="Delete entry"
                   className="shrink-0 opacity-40 hover:opacity-100 transition-opacity"
-                  style={{ color: "#ff6b6b", background: "none", border: "none", cursor: "pointer" }}
+                  style={{
+                    color: "#ff6b6b",
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                  }}
                 >
                   <Trash2 size={12} />
                 </button>

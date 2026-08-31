@@ -44,7 +44,10 @@ export default function CabinScreen() {
           </div>
           <h2
             className="font-display text-sm mt-0.5"
-            style={{ color: "#39FF14", textShadow: "0 0 12px rgba(57,255,20,0.4)" }}
+            style={{
+              color: "#39FF14",
+              textShadow: "0 0 12px rgba(57,255,20,0.4)",
+            }}
           >
             How You Made Me Feel All These Years
           </h2>
@@ -88,7 +91,11 @@ export default function CabinScreen() {
           <button
             onClick={() => inputRef.current?.click()}
             className="absolute inset-0 flex flex-col items-center justify-center gap-2.5"
-            style={{ background: "transparent", border: "none", cursor: "pointer" }}
+            style={{
+              background: "transparent",
+              border: "none",
+              cursor: "pointer",
+            }}
           >
             <div
               className="w-11 h-11 rounded-full flex items-center justify-center"
@@ -137,7 +144,9 @@ export default function CabinScreen() {
         className="font-code text-[8px] tracking-[0.25em] uppercase text-center"
         style={{ color: "rgba(57,255,20,0.3)" }}
       >
-        {fileName ? `NOW PLAYING · ${fileName}` : "CHANNEL 08 · RESERVED FOR CAPTAIN SASMI"}
+        {fileName
+          ? `NOW PLAYING · ${fileName}`
+          : "CHANNEL 08 · RESERVED FOR CAPTAIN SASMI"}
       </p>
     </div>
   )
